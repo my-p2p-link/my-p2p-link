@@ -6,335 +6,129 @@
     <title>Binance P2P Order - Shivanshu Gupta</title>
     <style>
         body {
-            background-color: #1e2329; /* Binance Dark Background */
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            color: #eaecef;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f6f8;
             display: flex;
             justify-content: center;
+            align-items: center;
             min-height: 100vh;
+            margin: 0;
         }
         .container {
-            background-color: #2b3139; /* Card Background */
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
             width: 100%;
-            max-width: 450px;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-        .header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #474d57;
-            padding-bottom: 15px;
-        }
-        .logo {
-            width: 32px;
-            height: 32px;
-            margin-right: 10px;
+            text-align: center;
         }
         h2 {
-            margin: 0;
-            font-size: 18px;
-            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 22px;
         }
-        .status-badge {
-            background-color: rgba(14, 203, 129, 0.1);
-            color: #0ecb81;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: bold;
-            margin-left: auto;
-        }
-        .order-details {
-            background-color: #2b3139;
-            border: 1px solid #474d57;
-            border-radius: 8px;
-            padding: 15px;
+        .order-id {
+            color: #888;
+            font-size: 14px;
             margin-bottom: 20px;
         }
-        .row {
+        .details {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .detail-row {
             display: flex;
             justify-content: space-between;
             margin-bottom: 12px;
-            font-size: 14px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
         }
         .label {
-            color: #848e9c;
+            color: #666;
+            font-weight: 500;
         }
         .value {
-            font-weight: 600;
+            color: #333;
+            font-weight: bold;
+        }
+        .highlight {
             color: #fcd535; /* Binance Yellow */
+            font-size: 1.2em;
         }
-        .amount-highlight {
-            font-size: 20px;
-            color: #ffffff;
-        }
-        .payment-info {
-            background-color: #1e2329;
-            border-radius: 8px;
+        .bank-details {
+            background-color: #f9f9f9;
             padding: 15px;
+            border-radius: 8px;
+            text-align: left;
             margin-top: 20px;
-        }
-        .info-row {
-            margin-bottom: 15px;
-        }
-        .info-label {
-            color: #848e9c;
-            font-size: 12px;
-            margin-bottom: 4px;
-            display: block;
-        }
-        .info-value {
             font-size: 14px;
-            font-weight: 600;
-            word-break: break-all;
+        }
+        .bank-row {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            background: #2b3139;
-            padding: 10px;
-            border-radius: 4px;
-            border: 1px solid #474d57;
-        }
-        .copy-btn {
-            background: none;
-            border: none;
-            color: #fcd535;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 12px;
-            padding: 0;
+            margin-bottom: 8px;
         }
         .warning {
-            background-color: rgba(243, 186, 47, 0.1);
-            border-left: 3px solid #f3ba2f;
+            background-color: #fff3cd;
+            color: #856404;
             padding: 10px;
+            border-radius: 6px;
             margin-top: 20px;
             font-size: 13px;
-            color: #f3ba2f;
-        }
-        
-        /* NEW: Payment Completed Button */
-        .pay-btn {
-            display: block;
-            width: 100%;
-            background-color: #fcd535;
-            color: #1e2329;
-            text-align: center;
-            padding: 15px;
-            border: none;
-            border-radius: 4px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 20px;
-            transition: background 0.3s;
-        }
-        .pay-btn:hover {
-            background-color: #e5c02a;
-        }
-
-        /* NEW: Tabs and Wallet Section */
-        .tabs {
-            display: flex;
-            border-bottom: 1px solid #474d57;
-            margin-bottom: 15px;
-        }
-        .tab {
-            padding: 10px 20px;
-            cursor: pointer;
-            color: #848e9c;
-            font-weight: 600;
-            border-bottom: 2px solid transparent;
-        }
-        .tab.active {
-            color: #fcd535;
-            border-bottom: 2px solid #fcd535;
-        }
-        .tab-content {
-            display: none;
-        }
-        .tab-content.active {
-            display: block;
-        }
-        .wallet-input {
-            width: 100%;
-            padding: 12px;
-            background-color: #1e2329;
-            border: 1px solid #474d57;
-            border-radius: 4px;
-            color: #eaecef;
-            font-size: 14px;
-            box-sizing: border-box;
-            margin-bottom: 10px;
-        }
-        .submit-wallet-btn {
-            width: 100%;
-            background-color: #3e4751;
-            color: #eaecef;
-            padding: 12px;
-            border: none;
-            border-radius: 4px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .submit-wallet-btn:hover {
-            background-color: #4b5560;
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            font-size: 14px;
-            color: #fcd535;
-            font-weight: bold;
-            letter-spacing: 0.5px;
+            line-height: 1.4;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- Header with Logo -->
-    <div class="header">
-        <!-- Official Binance Logo SVG -->
-        <svg class="logo" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-            <path d="M16 0L8.5 7.5L16 15L23.5 7.5L16 0Z" fill="#FCD535"/>
-            <path d="M16 15L8.5 22.5L16 30L23.5 22.5L16 15Z" fill="#FCD535"/>
-        </svg>
-        <h2>P2P Trade Order</h2>
-        <div class="status-badge">Open</div>
-    </div>
+    <h2>P2P Trade Order</h2>
+    <div class="order-id">Order ID: #8291029384</div>
 
-    <!-- Order Details Box -->
-    <div class="order-details">
-        <div class="row">
+    <div class="details">
+        <div class="detail-row">
             <span class="label">Amount to Pay</span>
-            <span class="value amount-highlight">₹51,500 INR</span>
+            <span class="value highlight">₹10,000 INR</span>
         </div>
-        <div class="row">
+        <div class="detail-row">
             <span class="label">Receives</span>
-            <span class="value">500.00 USDT</span>
+            <span class="value">100.00 USDT</span>
         </div>
-        <div class="row">
-            <span class="label">Order ID</span>
-            <span class="value">#8291029384</span>
-        </div>
-        <div class="row">
+        <div class="detail-row">
             <span class="label">Payment Method</span>
             <span class="value">Bank Transfer / UPI</span>
         </div>
     </div>
 
-    <!-- Payment Account Details -->
-    <div class="payment-info">
-        <div class="info-row">
-            <span class="info-label">Account Name</span>
-            <div class="info-value">Shivanshu Gupta</div>
+    <div class="bank-details">
+        <div class="bank-row">
+            <span class="label">Account Name:</span>
+            <span class="value">Shivanshu Gupta</span>
         </div>
-        <div class="info-row">
-            <span class="info-label">Account Number</span>
-            <div class="info-value">10294286953</div>
+        <div class="bank-row">
+            <span class="label">Account Number:</span>
+            <span class="value">10294286953</span>
         </div>
-        <div class="info-row">
-            <span class="info-label">Bank Name</span>
-            <div class="info-value">IDFC FIRST BANK</div>
+        <div class="bank-row">
+            <span class="label">Bank Name:</span>
+            <span class="value">IDFC FIRST BANK</span>
         </div>
-        <div class="info-row">
-            <span class="info-label">IFSC Code</span>
-            <div class="info-value">IDFB0021256</div>
+        <div class="bank-row">
+            <span class="label">IFSC Code:</span>
+            <span class="value">IDFB0021256</span>
         </div>
-        <div class="info-row">
-            <span class="info-label">UPI ID</span>
-            <div class="info-value">
-                <span id="upi-text">9131517958@idfcfirst</span>
-                <button class="copy-btn" onclick="copyToClipboard('9131517958@idfcfirst')">COPY</button>
-            </div>
+        <div class="bank-row">
+            <span class="label">UPI ID:</span>
+            <span class="value">9131517958@idfcfirst</span>
         </div>
     </div>
 
     <div class="warning">
-        ⚠️ Send exactly ₹51,500 INR.<br>
+        ⚠️ Send exactly ₹10,000 INR.<br>
         Do not send from other accounts.
     </div>
-
-    <!-- NEW: Payment Completed Button -->
-    <button class="pay-btn" onclick="confirmPayment()">I Have Paid</button>
-
-    <!-- NEW: Tabs Section -->
-    <div class="tabs">
-        <div class="tab active" onclick="openTab(event, 'WalletTab')">Add Wallet Address</div>
-        <div class="tab" onclick="openTab(event, 'StatusTab')">Status</div>
-    </div>
-
-    <div id="WalletTab" class="tab-content active">
-        <p style="font-size: 13px; color: #848e9c; margin-bottom: 10px;">Enter your TRC20 (Tron) Wallet Address to receive 500 USDT:</p>
-        <input type="text" class="wallet-input" placeholder="e.g. T9x... (TRC20 Address)" id="walletInput">
-        <button class="submit-wallet-btn" onclick="saveWallet()">Save Wallet Address</button>
-        <p id="walletMsg" style="color: #0ecb81; font-size: 12px; margin-top: 5px; display: none;">Wallet saved successfully!</p>
-    </div>
-
-    <div id="StatusTab" class="tab-content">
-        <div style="text-align: center; padding: 20px;">
-            <p style="color: #848e9c;">Waiting for payment...</p>
-            <p style="color: #fcd535; font-weight: bold;">Seller will release funds shortly.</p>
-        </div>
-    </div>
-
-    <div class="footer">
-        Binance Assured P@P Trade
-    </div>
 </div>
-
-<script>
-function copyToClipboard(text) {
-    navigator.clipboard.writeText(text).then(() => {
-        const btn = document.querySelector('.copy-btn');
-        const originalText = btn.innerText;
-        btn.innerText = "COPIED!";
-        setTimeout(() => {
-            btn.innerText = originalText;
-        }, 2000);
-    });
-}
-
-// Tab Logic
-function openTab(evt, tabName) {
-    var i, tabcontent, tablinks;
-    tabcontent = document.getElementsByClassName("tab-content");
-    for (i = 0; i < tabcontent.length; i++) {
-        tabcontent[i].classList.remove("active");
-    }
-    tablinks = document.getElementsByClassName("tab");
-    for (i = 0; i < tablinks.length; i++) {
-        tablinks[i].classList.remove("active");
-    }
-    document.getElementById(tabName).classList.add("active");
-    evt.currentTarget.classList.add("active");
-}
-
-// Payment Button Logic
-function confirmPayment() {
-    alert("Thank you! Seller has been notified.");
-    // Switch to status tab
-    document.querySelector('.tab:nth-child(2)').click();
-}
-
-// Save Wallet Logic
-function saveWallet() {
-    const wallet = document.getElementById('walletInput').value;
-    if(wallet.length > 0) {
-        document.getElementById('walletMsg').style.display = 'block';
-        // Here you could add code to send this data to your backend or email
-        console.log("Wallet saved: " + wallet);
-    } else {
-        alert("Please enter a valid wallet address.");
-    }
-}
-</script>
 
 </body>
 </html>
