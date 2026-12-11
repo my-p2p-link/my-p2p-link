@@ -3,141 +3,185 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buy USDT - Shivanshu Gupta</title>
+    <title>Binance P2P Order - Shivanshu Gupta</title>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f5f6f8;
+            background-color: #1e2329; /* Binance Dark Background */
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             margin: 0;
-            padding: 20px;
+            padding: 0;
+            color: #eaecef;
             display: flex;
             justify-content: center;
-            align-items: center;
             min-height: 100vh;
         }
         .container {
-            background-color: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            max-width: 400px;
+            background-color: #2b3139; /* Card Background */
             width: 100%;
+            max-width: 450px;
             padding: 20px;
+            box-sizing: border-box;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #474d57;
+            padding-bottom: 15px;
+        }
+        .logo {
+            width: 32px;
+            height: 32px;
+            margin-right: 10px;
         }
         h2 {
-            color: #333;
-            text-align: center;
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .status-badge {
+            background-color: rgba(14, 203, 129, 0.1);
+            color: #0ecb81;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: auto;
+        }
+        .order-details {
+            background-color: #2b3139;
+            border: 1px solid #474d57;
+            border-radius: 8px;
+            padding: 15px;
             margin-bottom: 20px;
         }
-        .detail-row {
+        .row {
             display: flex;
             justify-content: space-between;
             margin-bottom: 12px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 8px;
+            font-size: 14px;
         }
         .label {
-            color: #666;
-            font-size: 14px;
+            color: #848e9c;
         }
         .value {
-            font-weight: bold;
-            color: #333;
-            text-align: right;
-        }
-        .highlight {
-            color: #0070ba; /* Binance Blue-ish */
-            font-size: 18px;
-        }
-        .account-box {
-            background-color: #f9f9f9;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 20px;
-            font-size: 14px;
-        }
-        .account-line {
-            margin-bottom: 12px;
-            word-break: break-all;
-        }
-        .account-label {
-            color: #666;
-            font-size: 12px;
-            display: block;
-            margin-bottom: 4px;
-        }
-        .account-value {
             font-weight: 600;
-            color: #333;
-            font-size: 15px;
+            color: #fcd535; /* Binance Yellow */
+        }
+        .amount-highlight {
+            font-size: 20px;
+            color: #ffffff;
+        }
+        .payment-info {
+            background-color: #1e2329;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        .info-row {
+            margin-bottom: 15px;
+        }
+        .info-label {
+            color: #848e9c;
+            font-size: 12px;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+            word-break: break-all;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #2b3139;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #474d57;
         }
         .copy-btn {
             background: none;
             border: none;
-            color: #0070ba;
+            color: #fcd535;
             cursor: pointer;
+            font-weight: bold;
             font-size: 12px;
             padding: 0;
-            margin-left: 5px;
         }
         .warning {
-            color: #d9534f;
-            font-size: 12px;
-            margin-top: 15px;
-            text-align: center;
-            font-weight: bold;
+            background-color: rgba(243, 186, 47, 0.1);
+            border-left: 3px solid #f3ba2f;
+            padding: 10px;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #f3ba2f;
         }
-        .success-msg {
-            display: none;
-            color: green;
-            font-size: 12px;
+        .footer {
             text-align: center;
-            margin-top: 5px;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #5e6673;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>USDT Purchase Order</h2>
-    
-    <div class="detail-row">
-        <span class="label">Amount to Pay</span>
-        <span class="value highlight">₹51,500 INR</span>
-    </div>
-    
-    <div class="detail-row">
-        <span class="label">Receives</span>
-        <span class="value">500.00 USDT</span>
-    </div>
-
-    <div class="detail-row">
-        <span class="label">Order ID</span>
-        <span class="value">#8291029384</span>
+    <!-- Header with Logo -->
+    <div class="header">
+        <!-- Official Binance Logo SVG -->
+        <svg class="logo" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 0L8.5 7.5L16 15L23.5 7.5L16 0Z" fill="#FCD535"/>
+            <path d="M16 15L8.5 22.5L16 30L23.5 22.5L16 15Z" fill="#FCD535"/>
+        </svg>
+        <h2>P2P Trade Order</h2>
+        <div class="status-badge">Open</div>
     </div>
 
-    <div class="account-box">
-        <div class="account-line">
-            <span class="account-label">Account Name</span>
-            <span class="account-value">Shivanshu Gupta</span>
+    <!-- Order Details Box -->
+    <div class="order-details">
+        <div class="row">
+            <span class="label">Amount to Pay</span>
+            <span class="value amount-highlight">₹51,500 INR</span>
         </div>
-        <div class="account-line">
-            <span class="account-label">Account Number</span>
-            <span class="account-value">10294286953</span>
+        <div class="row">
+            <span class="label">Receives</span>
+            <span class="value">500.00 USDT</span>
         </div>
-        <div class="account-line">
-            <span class="account-label">Bank Name</span>
-            <span class="account-value">IDFC FIRST BANK</span>
+        <div class="row">
+            <span class="label">Order ID</span>
+            <span class="value">#8291029384</span>
         </div>
-        <div class="account-line">
-            <span class="account-label">IFSC Code</span>
-            <span class="account-value">IDFB0021256</span>
+        <div class="row">
+            <span class="label">Payment Method</span>
+            <span class="value">Bank Transfer / UPI</span>
         </div>
-        <div class="account-line">
-            <span class="account-label">UPI ID</span>
-            <span class="account-value">
-                9131517958@idfcfirst 
-                <button class="copy-btn" onclick="copyToClipboard('9131517958@idfcfirst')">Copy</button>
-            </span>
+    </div>
+
+    <!-- Payment Account Details -->
+    <div class="payment-info">
+        <div class="info-row">
+            <span class="info-label">Account Name</span>
+            <div class="info-value">Shivanshu Gupta</div>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Account Number</span>
+            <div class="info-value">10294286953</div>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Bank Name</span>
+            <div class="info-value">IDFC FIRST BANK</div>
+        </div>
+        <div class="info-row">
+            <span class="info-label">IFSC Code</span>
+            <div class="info-value">IDFB0021256</div>
+        </div>
+        <div class="info-row">
+            <span class="info-label">UPI ID</span>
+            <div class="info-value">
+                <span id="upi-text">9131517958@idfcfirst</span>
+                <button class="copy-btn" onclick="copyToClipboard('9131517958@idfcfirst')">COPY</button>
+            </div>
         </div>
     </div>
 
@@ -145,17 +189,20 @@
         ⚠️ Send exactly ₹51,500 INR.<br>
         Do not send from other accounts.
     </div>
-    
-    <div id="copy-message" class="success-msg">Copied to clipboard!</div>
+
+    <div class="footer">
+        Powered by GitHub Pages
+    </div>
 </div>
 
 <script>
 function copyToClipboard(text) {
     navigator.clipboard.writeText(text).then(() => {
-        const msg = document.getElementById('copy-message');
-        msg.style.display = 'block';
+        const btn = document.querySelector('.copy-btn');
+        const originalText = btn.innerText;
+        btn.innerText = "COPIED!";
         setTimeout(() => {
-            msg.style.display = 'none';
+            btn.innerText = originalText;
         }, 2000);
     });
 }
