@@ -116,11 +116,82 @@
             font-size: 13px;
             color: #f3ba2f;
         }
+        
+        /* NEW: Payment Completed Button */
+        .pay-btn {
+            display: block;
+            width: 100%;
+            background-color: #fcd535;
+            color: #1e2329;
+            text-align: center;
+            padding: 15px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        .pay-btn:hover {
+            background-color: #e5c02a;
+        }
+
+        /* NEW: Tabs and Wallet Section */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #474d57;
+            margin-bottom: 15px;
+        }
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            color: #848e9c;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+        }
+        .tab.active {
+            color: #fcd535;
+            border-bottom: 2px solid #fcd535;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .wallet-input {
+            width: 100%;
+            padding: 12px;
+            background-color: #1e2329;
+            border: 1px solid #474d57;
+            border-radius: 4px;
+            color: #eaecef;
+            font-size: 14px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+        .submit-wallet-btn {
+            width: 100%;
+            background-color: #3e4751;
+            color: #eaecef;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .submit-wallet-btn:hover {
+            background-color: #4b5560;
+        }
+
         .footer {
             text-align: center;
             margin-top: 30px;
-            font-size: 12px;
-            color: #5e6673;
+            font-size: 14px;
+            color: #fcd535;
+            font-weight: bold;
+            letter-spacing: 0.5px;
         }
     </style>
 </head>
@@ -190,8 +261,31 @@
         Do not send from other accounts.
     </div>
 
+    <!-- NEW: Payment Completed Button -->
+    <button class="pay-btn" onclick="confirmPayment()">I Have Paid</button>
+
+    <!-- NEW: Tabs Section -->
+    <div class="tabs">
+        <div class="tab active" onclick="openTab(event, 'WalletTab')">Add Wallet Address</div>
+        <div class="tab" onclick="openTab(event, 'StatusTab')">Status</div>
+    </div>
+
+    <div id="WalletTab" class="tab-content active">
+        <p style="font-size: 13px; color: #848e9c; margin-bottom: 10px;">Enter your TRC20 (Tron) Wallet Address to receive 500 USDT:</p>
+        <input type="text" class="wallet-input" placeholder="e.g. T9x... (TRC20 Address)" id="walletInput">
+        <button class="submit-wallet-btn" onclick="saveWallet()">Save Wallet Address</button>
+        <p id="walletMsg" style="color: #0ecb81; font-size: 12px; margin-top: 5px; display: none;">Wallet saved successfully!</p>
+    </div>
+
+    <div id="StatusTab" class="tab-content">
+        <div style="text-align: center; padding: 20px;">
+            <p style="color: #848e9c;">Waiting for payment...</p>
+            <p style="color: #fcd535; font-weight: bold;">Seller will release funds shortly.</p>
+        </div>
+    </div>
+
     <div class="footer">
-        Powered by GitHub Pages
+        Binance Assured P@P Trade
     </div>
 </div>
 
@@ -205,6 +299,40 @@ function copyToClipboard(text) {
             btn.innerText = originalText;
         }, 2000);
     });
+}
+
+// Tab Logic
+function openTab(evt, tabName) {
+    var i, tabcontent, tablinks;
+    tabcontent = document.getElementsByClassName("tab-content");
+    for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].classList.remove("active");
+    }
+    tablinks = document.getElementsByClassName("tab");
+    for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].classList.remove("active");
+    }
+    document.getElementById(tabName).classList.add("active");
+    evt.currentTarget.classList.add("active");
+}
+
+// Payment Button Logic
+function confirmPayment() {
+    alert("Thank you! Seller has been notified.");
+    // Switch to status tab
+    document.querySelector('.tab:nth-child(2)').click();
+}
+
+// Save Wallet Logic
+function saveWallet() {
+    const wallet = document.getElementById('walletInput').value;
+    if(wallet.length > 0) {
+        document.getElementById('walletMsg').style.display = 'block';
+        // Here you could add code to send this data to your backend or email
+        console.log("Wallet saved: " + wallet);
+    } else {
+        alert("Please enter a valid wallet address.");
+    }
 }
 </script>
 
