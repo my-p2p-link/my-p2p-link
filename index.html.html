@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binance - P2P Trade</title>
+    <style>
+        body {
+            background-color: #1E2329; /* Binance Dark Background */
+            color: #EAECEF;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px; /* Mobile app width */
+            background-color: #1E2329;
+            padding-bottom: 20px;
+        }
+        .header {
+            background-color: #2B3139;
+            padding: 15px;
+            border-bottom: 1px solid #3A3E46;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 20px;
+            color: #FCD768; /* Binance Yellow */
+            letter-spacing: 1px;
+        }
+        .back-arrow {
+            color: #EAECEF;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .content {
+            padding: 20px;
+        }
+        .amount-box {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .label {
+            color: #848E9C;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #EAECEF;
+        }
+        .usdt-value {
+            color: #F6A626; /* USDT Green/Orange tint */
+        }
+        .card {
+            background-color: #2B3139;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .row-label {
+            color: #848E9C;
+        }
+        .row-value {
+            color: #EAECEF;
+            font-weight: 500;
+        }
+        .highlight {
+            color: #F6A626;
+        }
+        .bank-details {
+            background-color: #2B3139;
+            border: 1px solid #FCD768;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        .timer-bar {
+            background-color: #2B3139;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #3A3E46;
+            color: #F6A626;
+            font-weight: bold;
+        }
+        .btn {
+            display: block;
+            width: 90%;
+            margin: 20px auto;
+            padding: 15px;
+            background-color: #FCD768;
+            color: #000;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .warning {
+            color: #F6A626;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <span class="back-arrow">←</span>
+        <span class="logo">Binance</span>
+        <span style="width: 24px;"></span>
+    </div>
+
+    <!-- Timer -->
+    <div class="timer-bar">
+        Time remaining: 14:59
+    </div>
+
+    <div class="content">
+        <!-- Amount Section -->
+        <div class="amount-box">
+            <div class="label">Amount to Pay</div>
+            <div class="value">$500.00 USD</div>
+            <div class="label" style="margin-top:5px;">Receives: <span class="usdt-value">500.00 USDT</span></div>
+        </div>
+
+        <!-- Order Details -->
+        <div class="card">
+            <div class="row">
+                <span class="row-label">Order ID</span>
+                <span class="row-value">#8291029384</span>
+            </div>
+            <div class="row">
+                <span class="row-label">Payment Method</span>
+                <span class="row-value highlight">Bank Transfer / UPI</span>
+            </div>
+            <div class="row">
+                <span class="row-label">Status</span>
+                <span class="row-value" style="color:#0ECB81;">● Open</span>
+            </div>
+        </div>
+
+        <!-- Your Specific Bank Details -->
+        <div class="bank-details">
+            <div class="label" style="margin-bottom:10px; color:#FCD768;">Pay to this account:</div>
+            
+            <div class="row">
+                <span class="row-label">Account Name</span>
+                <span class="row-value">Shivanshu Gupta</span>
+            </div>
+            <div class="row">
+                <span class="row-label">Account Number</span>
+                <span class="row-value">10294286953</span>
+            </div>
+            <div class="row">
+                <span class="row-label">Bank Name</span>
+                <span class="row-value">IDFC FIRST BANK</span>
+            </div>
+            <div class="row">
+                <span class="row-label">IFSC Code</span>
+                <span class="row-value">IDFB0021256</span>
+            </div>
+             <div class="row">
+                <span class="row-label">UPI ID</span>
+                <span class="row-value">9131517958@idfcfirst</span>
+            </div>
+        </div>
+
+        <button class="btn">I Have Paid</button>
+        
+        <div class="warning">
+            ⚠️ Send exactly $500.00 USD.<br>Do not send from other accounts.
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
