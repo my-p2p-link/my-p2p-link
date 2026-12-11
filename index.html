@@ -45,7 +45,7 @@
             text-align: right;
         }
         .highlight {
-            color: #00c087; /* Binance green-ish */
+            color: #0070ba; /* Binance Blue-ish */
             font-size: 18px;
         }
         .account-box {
@@ -56,18 +56,28 @@
             font-size: 14px;
         }
         .account-line {
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             word-break: break-all;
         }
         .account-label {
             color: #666;
             font-size: 12px;
             display: block;
-            margin-bottom: 2px;
+            margin-bottom: 4px;
         }
         .account-value {
             font-weight: 600;
             color: #333;
+            font-size: 15px;
+        }
+        .copy-btn {
+            background: none;
+            border: none;
+            color: #0070ba;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 0;
+            margin-left: 5px;
         }
         .warning {
             color: #d9534f;
@@ -76,24 +86,19 @@
             text-align: center;
             font-weight: bold;
         }
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 12px;
-            background-color: #00c087;
-            color: white;
+        .success-msg {
+            display: none;
+            color: green;
+            font-size: 12px;
             text-align: center;
-            text-decoration: none;
-            border-radius: 6px;
-            margin-top: 20px;
-            font-weight: bold;
+            margin-top: 5px;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>Binance P2P Order</h2>
+    <h2>USDT Purchase Order</h2>
     
     <div class="detail-row">
         <span class="label">Amount to Pay</span>
@@ -108,11 +113,6 @@
     <div class="detail-row">
         <span class="label">Order ID</span>
         <span class="value">#8291029384</span>
-    </div>
-
-    <div class="detail-row">
-        <span class="label">Payment Method</span>
-        <span class="value">Bank Transfer / UPI</span>
     </div>
 
     <div class="account-box">
@@ -134,7 +134,10 @@
         </div>
         <div class="account-line">
             <span class="account-label">UPI ID</span>
-            <span class="account-value">9131517958@idfcfirst</span>
+            <span class="account-value">
+                9131517958@idfcfirst 
+                <button class="copy-btn" onclick="copyToClipboard('9131517958@idfcfirst')">Copy</button>
+            </span>
         </div>
     </div>
 
@@ -142,10 +145,21 @@
         ⚠️ Send exactly ₹51,500 INR.<br>
         Do not send from other accounts.
     </div>
-
-    <!-- Optional: Link back to Binance App -->
-    <a href="https://www.binance.com/en/p2p/trade/usdt/SELL?userId=YOUR_ID_HERE" class="btn">Open in Binance App</a>
+    
+    <div id="copy-message" class="success-msg">Copied to clipboard!</div>
 </div>
+
+<script>
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        const msg = document.getElementById('copy-message');
+        msg.style.display = 'block';
+        setTimeout(() => {
+            msg.style.display = 'none';
+        }, 2000);
+    });
+}
+</script>
 
 </body>
 </html>
